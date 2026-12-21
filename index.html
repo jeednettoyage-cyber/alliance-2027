@@ -1,171 +1,350 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Confirmation d’alliance · 12 mois d’alliance 2027 · ECR</title>
-<meta name="description" content="Confirme ton engagement dans les 12 mois d’alliance 2027 pour l’acquisition du terrain de l’église Élus en Chemin pour le Réveil.">
+<title>12 mois d’alliance 2027 · Élus en Chemin pour le Réveil</title>
+<meta name="description" content="Lettre de vision et d’appel à l’alliance : 12 mois d’alliance en 2027 pour l’acquisition du terrain de l’église Élus en Chemin pour le Réveil, à Kinshasa.">
+<meta property="og:title" content="12 mois d’alliance 2027 · ECR">
+<meta property="og:description" content="Rejoins les 100 partenaires d’alliance pour l’acquisition de notre propre terre.">
+<meta property="og:image" content="communaute.jpg">
+<meta property="og:type" content="website">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --nuit:#14213d;
-  --or:#c9a227;
-  --or-fonce:#7a5e0a;
-  --ivoire:#f5f6f9;
-  --papier:#ffffff;
-  --trait:#dfe2ea;
-  --texte:#1b1e27;
-  --erreur:#a63a2b;
+body{margin:0}
+.pg{font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.65;color:#1b1e27;background:#f5f6f9}
+.pg *{box-sizing:border-box}
+.pg h1,.pg h2,.pg h3{font-family:Spectral,Georgia,serif;line-height:1.15;margin:0 0 .5em;color:#14213d}
+.pg p{margin:0 0 1em}
+.w{max-width:860px;margin:0 auto;padding:0 24px}
+.sec{padding:72px 0}
+.hero{background:#14213d;color:#fff;padding:28px 0 72px}
+.hero h1{color:#fff;font-size:clamp(2.6rem,8vw,4.6rem);margin:28px 0 .3em}
+.hero p{color:#d9deeb;max-width:34em;font-size:1.2rem}
+.brand{display:flex;align-items:center;gap:14px;color:#fff;font-family:Spectral,serif;font-weight:600;font-size:1.05rem;line-height:1.2}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:6px;font-weight:600;text-decoration:none;background:#c9a227;color:#14213d;border:2px solid #c9a227}
+.btn.o{background:transparent;color:#fff;border-color:#c9a227}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px;border-top:1px solid #3a4770;padding-top:28px}
+.stats b{display:block;font-family:Spectral,serif;font-size:2rem;color:#c9a227}
+.stats span{color:#d9deeb;font-size:.95rem}
+.kick{color:#7a5e0a;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;margin-bottom:10px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.card{background:#fff;border:1px solid #dfe2ea;border-radius:10px;padding:26px}
+.card svg{width:40px;height:40px;stroke:#14213d;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.card h3{font-size:1.2rem}
+.card p{margin:0;color:#3d4457}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 36px;margin-top:30px}
+.it{display:grid;grid-template-columns:48px 1fr;gap:6px 14px}
+.it i{font-style:normal;font-family:Spectral,serif;font-weight:700;font-size:1.6rem;color:#7a5e0a;grid-row:span 2}
+.it h3{font-size:1.15rem;margin:0}
+.it p{margin:0;color:#3d4457}
+.quote{margin:24px 0 0;padding:22px 26px;background:#fff;border-radius:10px;border:1px solid #dfe2ea;font-family:Spectral,serif;font-size:1.15rem;color:#14213d}
+.band{background:#14213d;color:#d9deeb}
+.band h2{color:#fff}
+.goal{text-align:center}
+.goal .big{font-family:Spectral,serif;font-weight:700;font-size:clamp(3.4rem,12vw,6rem);color:#14213d;line-height:1}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:36px;text-align:left}
+.final{background:#14213d;color:#fff;text-align:center}
+.final h2{color:#fff}
+.final p{color:#d9deeb}
+.sig{margin-top:34px;color:#fff}
+.sig b{font-family:Spectral,serif;font-size:1.2rem}
+footer.f{background:#0d1629;color:#aab3cc;padding:32px 0;font-size:.95rem}
+footer.f p{margin:0 0 .4em}
+@media(max-width:720px){
+ .sec{padding:52px 0}
+ .stats,.three,.items,.two{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .btn{width:100%;justify-content:center}
 }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ivoire);color:var(--texte);font:18px/1.65 "Source Sans 3",system-ui,sans-serif}
-header{background:var(--nuit);color:#fff;text-align:center;padding:44px 22px 40px}
-header .eglise{font:600 17px/1.2 Spectral,Georgia,serif;color:#fff;margin:0 0 18px;display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
-header h1{font:700 clamp(32px,8vw,46px)/1.1 Spectral,Georgia,serif;margin:0 0 12px}
-header p{margin:0 auto;max-width:34ch;color:#d9deeb}
-main{max-width:640px;margin:0 auto;padding:28px 18px 60px}
-fieldset{border:0;padding:0;margin:0 0 30px}
-legend{font:700 24px/1.2 Spectral,Georgia,serif;color:var(--nuit);padding:0;margin-bottom:14px;border-bottom:2px solid var(--or);display:block;width:100%;padding-bottom:6px}
-label.champ{display:block;margin-bottom:16px;font-weight:600}
-label.champ small{font-weight:400;color:#6b7080}
-input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{
-  display:block;width:100%;margin-top:6px;padding:13px 14px;font:inherit;font-weight:400;color:var(--texte);
-  background:var(--papier);border:1px solid var(--trait);border-radius:6px}
-textarea{min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus,button:focus-visible,.option:focus-within{outline:3px solid rgba(201,162,39,.55);outline-offset:1px;border-color:var(--or)}
-.option{display:flex;gap:12px;align-items:flex-start;background:var(--papier);border:1px solid var(--trait);border-radius:6px;padding:13px 14px;margin-bottom:10px;cursor:pointer}
-.option input{margin-top:5px;accent-color:var(--or-fonce);width:18px;height:18px;flex:none}
-.option b{display:block;font-weight:600}
-.option span{color:#6b7080;font-size:15px}
-.option:has(input:checked){border-color:var(--or);background:#fbf5dc}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:480px){.duo{grid-template-columns:1fr}}
-.engagement{background:var(--nuit);color:#fff;border-radius:8px;padding:20px;margin-bottom:22px}
-.engagement label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
-.engagement input{margin-top:6px;width:20px;height:20px;accent-color:var(--or);flex:none}
-.engagement p{margin:0;font:600 19px/1.4 Spectral,Georgia,serif}
-.date{color:#6b7080;font-size:15px;margin:0 0 20px}
-button{width:100%;padding:16px;border:0;border-radius:6px;background:var(--or);color:var(--nuit);font:600 18px "Source Sans 3",sans-serif;cursor:pointer}
-button:hover{background:#b8921f}
-button:disabled{opacity:.6;cursor:wait}
-.erreur{color:var(--erreur);font-weight:600;margin:12px 0 0;min-height:1.2em}
-.merci{display:none;text-align:center;padding:40px 10px}
-.merci h2{font:700 34px/1.15 Spectral,Georgia,serif;color:var(--nuit);margin:0 0 12px}
-.merci a{color:var(--or-fonce);font-weight:600}
-.retour{text-align:center;margin-top:30px;font-size:15px}
-.retour a{color:var(--or-fonce)}
-.piege{position:absolute;left:-9999px}
+
+/* ===== FORMULAIRE (s'ouvre par-dessus la page) ===== */
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000;background:#f5f6f9;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.65;color:#1b1e27}
+.ov.on{display:block}
+.ov *{box-sizing:border-box}
+.ov-top{background:#14213d;color:#fff;text-align:center;padding:64px 22px 38px;position:relative}
+.ov-top .eg{font:600 17px/1.2 Spectral,Georgia,serif;color:#fff;margin:0 0 18px;display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
+.ov-top h2{font:700 clamp(32px,8vw,46px)/1.1 Spectral,Georgia,serif;margin:0 0 12px;color:#fff}
+.ov-top p{margin:0 auto;max-width:34ch;color:#d9deeb}
+.ov button.x{position:absolute;top:14px;right:14px;width:auto;padding:9px 16px;background:transparent;border:1px solid #c9a227;color:#fff;border-radius:6px;font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.ov-main{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+.ov fieldset{border:0;padding:0;margin:0 0 30px;min-width:0}
+.ov legend{font:700 24px/1.2 Spectral,Georgia,serif;color:#14213d;padding:0 0 6px;margin-bottom:14px;border-bottom:2px solid #c9a227;display:block;width:100%}
+.ov label.champ{display:block;margin-bottom:16px;font-weight:600}
+.ov label.champ small{font-weight:400;color:#6b7080}
+.ov input[type=text],.ov input[type=tel],.ov input[type=email],.ov input[type=number],.ov select,.ov textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;font:inherit;font-weight:400;color:#1b1e27;background:#fff;border:1px solid #dfe2ea;border-radius:6px}
+.ov textarea{min-height:110px;resize:vertical}
+.ov input:focus,.ov select:focus,.ov textarea:focus,.ov button:focus-visible,.ov .option:focus-within{outline:3px solid rgba(201,162,39,.55);outline-offset:1px;border-color:#c9a227}
+.ov .option{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #dfe2ea;border-radius:6px;padding:13px 14px;margin-bottom:10px;cursor:pointer}
+.ov .option input{margin-top:5px;accent-color:#7a5e0a;width:18px;height:18px;flex:none}
+.ov .option b{display:block;font-weight:600}
+.ov .option span{color:#6b7080;font-size:15px}
+.ov .option:has(input:checked){border-color:#c9a227;background:#fbf5dc}
+.ov .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.ov .duo{grid-template-columns:1fr}}
+.ov .engagement{background:#14213d;color:#fff;border-radius:8px;padding:20px;margin-bottom:22px}
+.ov .engagement label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.ov .engagement input{margin-top:6px;width:20px;height:20px;accent-color:#c9a227;flex:none}
+.ov .engagement p{margin:0;font:600 19px/1.4 Spectral,Georgia,serif}
+.ov .date{color:#6b7080;font-size:15px;margin:0 0 20px}
+.ov button.go{width:100%;padding:16px;border:0;border-radius:6px;background:#c9a227;color:#14213d;font:600 18px "Source Sans 3",sans-serif;cursor:pointer}
+.ov button.go:hover{background:#b8921f}
+.ov button.go:disabled{opacity:.6;cursor:wait}
+.ov .erreur{color:#a63a2b;font-weight:600;margin:12px 0 0;min-height:1.2em}
+.ov .merci{display:none;text-align:center;padding:40px 10px}
+.ov .merci h3{font:700 34px/1.15 Spectral,Georgia,serif;color:#14213d;margin:0 0 12px}
+.ov .piege{position:absolute;left:-9999px}
 </style>
+
 </head>
 <body>
-<header>
-  <p class="eglise"><svg width="48" height="48" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#c9a227" stroke-width="2"/><path d="M26 11v30M17 20h18" stroke="#c9a227" stroke-width="2.4" stroke-linecap="round"/></svg><span>Élus en Chemin<br>pour le Réveil</span></p>
-  <h1>Confirmation d’alliance</h1>
-  <p>12 mois d’alliance, de janvier à décembre 2027, pour l’acquisition de la terre de l’église.</p>
+
+<div class="pg">
+
+<header class="hero">
+<div class="w">
+<div class="brand">
+<svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#c9a227" stroke-width="2"/><path d="M26 11v30M17 20h18" stroke="#c9a227" stroke-width="2.4" stroke-linecap="round"/></svg>
+<span>Élus en Chemin<br>pour le Réveil</span>
+</div>
+<h1>12 mois d’alliance</h1>
+<p>2027 : l’année où nous posons la première pierre de notre propre terre, ensemble, avec foi.</p>
+<div class="btns">
+<a class="btn ouvrir" href="#formulaire">Je réponds à l’appel</a>
+<a class="btn o" href="#vision">Lire la vision</a>
+</div>
+<div class="stats">
+<div><b>14 ans</b><span>de marche et de fidélité</span></div>
+<div><b>300 000 $</b><span>pour notre terre</span></div>
+<div><b>100</b><span>partenaires d’alliance</span></div>
+<div><b>12 mois</b><span>de janvier à décembre 2027</span></div>
+</div>
+</div>
 </header>
 
-<main>
-<form id="f" novalidate>
-  <input class="piege" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-  <fieldset>
-    <legend>Tes coordonnées</legend>
-    <label class="champ">Nom complet
-      <input type="text" name="nom" autocomplete="name" required>
-    </label>
-    <label class="champ">Pays / Ville de résidence
-      <input type="text" name="residence" autocomplete="address-level2" required>
-    </label>
-    <label class="champ">Téléphone (WhatsApp)
-      <input type="tel" name="telephone" autocomplete="tel" inputmode="tel" required>
-    </label>
-    <label class="champ">Adresse e-mail <small>(facultatif)</small>
-      <input type="email" name="email" autocomplete="email">
-    </label>
-  </fieldset>
-
-  <fieldset>
-    <legend>Formule choisie pour 2027</legend>
-    <label class="option"><input type="radio" name="formule" value="Don d’Impulsion" required>
-      <div><b>Don d’Impulsion</b><span>En 1 fois, ou en 2 à 3 fois</span></div></label>
-    <label class="option"><input type="radio" name="formule" value="Soutien Mensuel">
-      <div><b>Soutien Mensuel</b><span>12 mois</span></div></label>
-    <label class="option"><input type="radio" name="formule" value="Soutien Trimestriel">
-      <div><b>Soutien Trimestriel</b><span>4 fois</span></div></label>
-    <label class="option"><input type="radio" name="formule" value="Alliance Libre">
-      <div><b>Alliance Libre</b><span>Rythme et montant libres</span></div></label>
-  </fieldset>
-
-  <fieldset>
-    <legend>Montant engagé</legend>
-    <div class="duo">
-      <label class="champ">Par versement (en $)
-        <input type="number" name="montant_versement" inputmode="decimal" min="0" step="any" required>
-      </label>
-      <label class="champ">Total sur les 12 mois (en $)
-        <input type="number" name="montant_total" id="total" inputmode="decimal" min="0" step="any">
-      </label>
-    </div>
-    <label class="option" style="margin-top:-4px"><input type="checkbox" id="libre">
-      <div><b>Total libre</b><span>Je n’indique pas de total précis</span></div></label>
-  </fieldset>
-
-  <fieldset>
-    <legend>Début et transfert</legend>
-    <div class="duo">
-      <label class="champ">Mois de début
-        <select name="mois_debut" required>
-          <option value="">Choisir</option>
-          <option>Janvier 2027</option><option>Février 2027</option><option>Mars 2027</option>
-          <option>Avril 2027</option><option>Mai 2027</option><option>Juin 2027</option>
-          <option>Juillet 2027</option><option>Août 2027</option><option>Septembre 2027</option>
-          <option>Octobre 2027</option><option>Novembre 2027</option><option>Décembre 2027</option>
-        </select>
-      </label>
-      <label class="champ">Jour souhaité <small>(ex. vers le 5)</small>
-        <input type="text" name="jour_souhaite" inputmode="numeric">
-      </label>
-    </div>
-    <p style="margin:6px 0 10px;font-weight:600">Moyen de transfert préféré</p>
-    <label class="option"><input type="radio" name="transfert" value="Mobile Money" required><div><b>Mobile Money</b></div></label>
-    <label class="option"><input type="radio" name="transfert" value="Dépôt ou virement Equity BCDC"><div><b>Dépôt ou virement Equity BCDC</b></div></label>
-    <label class="option"><input type="radio" name="transfert" value="Western Union / Ria / WorldRemit"><div><b>Western Union, Ria ou WorldRemit</b></div></label>
-    <label class="option"><input type="radio" name="transfert" value="Espèces"><div><b>Espèces</b></div></label>
-  </fieldset>
-
-  <fieldset>
-    <legend>Sujet de prière pour 2027</legend>
-    <label class="champ"><small>Un projet, une entreprise, une signature, la famille… Le Bureau pastoral priera pour toi.</small>
-      <textarea name="priere"></textarea>
-    </label>
-  </fieldset>
-
-  <div class="engagement">
-    <label>
-      <input type="checkbox" id="engage" required>
-      <p>Je m’engage librement dans ces 12 mois d’alliance (janvier – décembre 2027) pour l’acquisition de la terre de l’église.</p>
-    </label>
-  </div>
-  <p class="date" id="date"></p>
-
-  <button type="submit" id="envoyer">Confirmer mon alliance</button>
-  <p class="erreur" id="erreur" role="alert"></p>
-</form>
-
-<section class="merci" id="merci" tabindex="-1">
-  <h2>Merci, ton alliance est enregistrée.</h2>
-  <p>Le Bureau pastoral te contactera sur WhatsApp avec la fiche pratique de ta formule. Que le Seigneur se souvienne de ta fidélité.</p>
+<section class="sec" id="vision">
+<div class="w">
+<p class="kick">Mot du Bureau pastoral</p>
+<h2>Bien-aimé(e),</h2>
+<p>Si nous t’envoyons personnellement ce message, c’est parce que tu connais notre histoire, notre sérieux et le cœur avec lequel nous servons Dieu. Que tu sois à Kinshasa ou à l’étranger, tu fais partie de ceux qui portent cette maison dans la prière et la confiance.</p>
+<p>Depuis 14 ans, l’église Les Élus en Chemin pour le Réveil bâtit des vies, restaure des familles et garde le feu du réveil allumé. Après quatorze années de marche, Dieu nous ouvre une saison décisive : 2027 s’annonce comme une année charnière, 12 mois d’alliance, où nous lançons l’acquisition de notre propre terre.</p>
+<p>Dans le Royaume de Dieu, les grandes percées sont toujours liées à une alliance. Ces 12 mois vont donner une terre stable à l’église, et ils sont aussi une porte ouverte pour placer ton année 2027, ta maison et ta descendance sous la couverture de Dieu.</p>
+</div>
 </section>
 
-<p class="retour"><a href="index.html">Retour à la lettre d’alliance</a></p>
-</main>
+<section class="sec" style="padding-top:0">
+<div class="w">
+<p class="kick">Après 14 ans</p>
+<h2>Ce que ce projet apporte à l’Église</h2>
+<p>Nous avons besoin d’un chez-nous.</p>
+<div class="three">
+<div class="card"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19 20 6l15 13M9 17v17h22V17M17 34V24h6v10"/></svg><h3>Un lieu fixe</h3><p>Un lieu à nous, libéré des contraintes de la location.</p></div>
+<div class="card"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="14" r="5"/><circle cx="27" cy="16" r="4"/><path d="M5 33c0-6 4-10 9-10s9 4 9 10M24 25c5-1 11 2 11 8"/></svg><h3>Un cadre digne</h3><p>Pour prier, accueillir les âmes, encadrer nos jeunes et bâtir les familles.</p></div>
+<div class="card"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5c2 7 9 10 9 19a9 9 0 0 1-18 0c0-4 2-6 4-8 0 4 2 5 3 5 0-6-1-10 2-16Z"/></svg><h3>Une base solide</h3><p>Pour l’œuvre du réveil, aujourd’hui et pour les générations à venir.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:0">
+<div class="w">
+<img src="communaute.jpg" alt="Culte de l’église ECR : le pasteur prêche devant l’assemblée" loading="lazy" style="width:100%;aspect-ratio:16 / 8;object-fit:cover;object-position:center 40%;border-radius:10px;display:block">
+</div>
+</section>
+
+<section class="sec" style="padding-top:0">
+<div class="w">
+<p class="kick">Une alliance, une part pour chacun</p>
+<h2>Ce que ces 12 mois apportent à ta vie, à ta descendance et à l’éternité</h2>
+<p>Dans toute alliance avec Dieu, chacun a sa part. Donner pour la maison de Dieu n’est jamais un appauvrissement : c’est une semence qui porte du fruit jusque dans l’éternité.</p>
+<div class="items">
+<div class="it"><i>01</i><h3>Aider Dieu à accomplir sa vision</h3><p>Nous croyons que Dieu honore ceux qui l’honorent. En posant ce geste pour sa maison, tu places aussi tes projets, ton travail et ta famille entre ses mains, avec confiance.</p></div>
+<div class="it"><i>02</i><h3>Ton acte d’aujourd’hui parle pour demain</h3><p>Ce que le centenier avait fait pour la maison de Dieu a parlé en sa faveur le jour de l’épreuve (Luc 7:4-5).</p></div>
+<div class="it"><i>03</i><h3>Semer dans l’éternité</h3><p>Ce que nous investissons pour le Royaume est enregistré au Ciel : un trésor éternel lié aux âmes sauvées et transformées en ce lieu.</p></div>
+<div class="it"><i>04</i><h3>Sur tes finances et ton travail</h3><p>Celui qui honore Dieu avec ses biens le voit bénir et multiplier l’œuvre de ses mains.</p></div>
+<div class="it"><i>05</i><h3>Un héritage de grâce pour tes enfants</h3><p>Ce que tu bâtis aujourd’hui pour la maison de Dieu devient un héritage de grâce et de stabilité pour tes enfants.</p></div>
+</div>
+<p class="quote">« Il mérite que tu lui accordes cela ; car il aime notre nation, et c’est lui qui a bâti notre synagogue. »</p>
+</div>
+</section>
+
+<section class="sec band">
+<div class="w">
+<h2>Plus que des finances : des fils et des filles spirituels</h2>
+<p>Au-delà de ta contribution financière, ce réveil demande des fils et des filles spirituels engagés dans la prière, attachés à la Parole et fidèles au programme de Dieu pour notre génération.</p>
+<p style="margin:0">Nous avons besoin de personnes qui croient à cette mission et la soutiennent de tout leur cœur durant ces 12 mois d’alliance.</p>
+</div>
+</section>
+
+<section class="sec goal">
+<div class="w">
+<p class="kick">Un objectif clair, franchi étape par étape</p>
+<div class="big">300 000 $</div>
+<p style="margin-top:14px">pour l’acquisition de notre terre. 2027 est l’année de lancement, de janvier à décembre, librement renouvelable si l’objectif se poursuit.</p>
+<p>Nous souhaitons que tu sois l’un des <b>100 partenaires d’alliance</b>. Chaque geste compte, chaque pierre a sa place. Cette alliance frappe à ta porte, non pas comme un fardeau, mais comme un rendez-vous divin.</p>
+<div class="two">
+<div class="card"><h3>Liberté totale de formule</h3><p>Don unique, versement par mois ou par trimestre, ou montant entièrement libre : tu décides de ce qui te met en paix et correspond à tes possibilités.</p></div>
+<div class="card"><h3>Transparence garantie</h3><p>Compte strictement dédié à l’achat de la parcelle, reçu clair à chaque versement et comptes rendus réguliers sur l’avancement.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec final" id="reponse">
+<div class="w">
+<p class="kick" style="color:#c9a227">Prochaine étape</p>
+<h2>Réponse souhaitée avant le 31 janvier 2027</h2>
+<p>Dis-nous simplement si ton cœur est disposé à marcher avec nous parmi les 100 partenaires d’alliance, en remplissant ce court formulaire. Dès ton accord, nous te transmettrons la fiche pratique détaillée des formules d’engagement.</p>
+<div class="btns" style="justify-content:center">
+<a class="btn ouvrir" href="#formulaire">Je réponds à l’appel</a>
+</div>
+<p style="margin-top:34px">Nous prions que le Seigneur se souvienne de ta fidélité, qu’Il bénisse tes mains, qu’Il multiplie tes ressources, qu’Il établisse tes projets, et que ces 12 mois d’alliance soient marqués par des témoignages éclatants de sa faveur.</p>
+<p class="sig"><b>Bureau pastoral</b><br>Patrick MBUYI LAMBERT</p>
+</div>
+</section>
+
+<footer class="f">
+<div class="w">
+<p><b style="color:#fff">Élus en Chemin pour le Réveil (ECR)</b></p>
+<p>16, Av. Yangambi, C/ Ngiri-Ngiri, entre les directions Karthoum et Elengesa, Kinshasa</p>
+<p>Contact : +243 813 711 154</p>
+</div>
+</footer>
+
+</div>
+
+<!-- ===== FORMULAIRE D'ENGAGEMENT ===== -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Confirmation d’alliance">
+  <div class="ov-top">
+    <button type="button" class="x" id="fermer1">Fermer ✕</button>
+    <p class="eg"><svg width="48" height="48" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#c9a227" stroke-width="2"/><path d="M26 11v30M17 20h18" stroke="#c9a227" stroke-width="2.4" stroke-linecap="round"/></svg><span>Élus en Chemin<br>pour le Réveil</span></p>
+    <h2>Confirmation d’alliance</h2>
+    <p>12 mois d’alliance, de janvier à décembre 2027, pour l’acquisition de la terre de l’église.</p>
+  </div>
+
+  <div class="ov-main">
+  <form id="f" novalidate>
+    <input class="piege" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <fieldset>
+      <legend>Tes coordonnées</legend>
+      <label class="champ">Nom complet
+        <input type="text" name="nom" autocomplete="name" required>
+      </label>
+      <label class="champ">Pays / Ville de résidence
+        <input type="text" name="residence" autocomplete="address-level2" required>
+      </label>
+      <label class="champ">Téléphone (WhatsApp)
+        <input type="tel" name="telephone" autocomplete="tel" inputmode="tel" required>
+      </label>
+      <label class="champ">Adresse e-mail <small>(facultatif)</small>
+        <input type="email" name="email" autocomplete="email">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Formule choisie pour 2027</legend>
+      <label class="option"><input type="radio" name="formule" value="Don d’Impulsion" required>
+        <div><b>Don d’Impulsion</b><span>En 1 fois, ou en 2 à 3 fois</span></div></label>
+      <label class="option"><input type="radio" name="formule" value="Soutien Mensuel">
+        <div><b>Soutien Mensuel</b><span>12 mois</span></div></label>
+      <label class="option"><input type="radio" name="formule" value="Soutien Trimestriel">
+        <div><b>Soutien Trimestriel</b><span>4 fois</span></div></label>
+      <label class="option"><input type="radio" name="formule" value="Alliance Libre">
+        <div><b>Alliance Libre</b><span>Rythme et montant libres</span></div></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Montant engagé</legend>
+      <div class="duo">
+        <label class="champ">Par versement (en $)
+          <input type="number" name="montant_versement" inputmode="decimal" min="0" step="any" required>
+        </label>
+        <label class="champ">Total sur les 12 mois (en $)
+          <input type="number" name="montant_total" id="total" inputmode="decimal" min="0" step="any">
+        </label>
+      </div>
+      <label class="option" style="margin-top:-4px"><input type="checkbox" id="libre">
+        <div><b>Total libre</b><span>Je n’indique pas de total précis</span></div></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Début et transfert</legend>
+      <div class="duo">
+        <label class="champ">Mois de début
+          <select name="mois_debut" required>
+            <option value="">Choisir</option>
+            <option>Janvier 2027</option><option>Février 2027</option><option>Mars 2027</option>
+            <option>Avril 2027</option><option>Mai 2027</option><option>Juin 2027</option>
+            <option>Juillet 2027</option><option>Août 2027</option><option>Septembre 2027</option>
+            <option>Octobre 2027</option><option>Novembre 2027</option><option>Décembre 2027</option>
+          </select>
+        </label>
+        <label class="champ">Jour souhaité <small>(ex. vers le 5)</small>
+          <input type="text" name="jour_souhaite" inputmode="numeric">
+        </label>
+      </div>
+      <p style="margin:6px 0 10px;font-weight:600">Moyen de transfert préféré</p>
+      <label class="option"><input type="radio" name="transfert" value="Mobile Money" required><div><b>Mobile Money</b></div></label>
+      <label class="option"><input type="radio" name="transfert" value="Dépôt ou virement Equity BCDC"><div><b>Dépôt ou virement Equity BCDC</b></div></label>
+      <label class="option"><input type="radio" name="transfert" value="Western Union / Ria / WorldRemit"><div><b>Western Union, Ria ou WorldRemit</b></div></label>
+      <label class="option"><input type="radio" name="transfert" value="Espèces"><div><b>Espèces</b></div></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Sujet de prière pour 2027</legend>
+      <label class="champ"><small>Un projet, une entreprise, une signature, la famille… Le Bureau pastoral priera pour toi.</small>
+        <textarea name="priere"></textarea>
+      </label>
+    </fieldset>
+
+    <div class="engagement">
+      <label>
+        <input type="checkbox" id="engage" required>
+        <p>Je m’engage librement dans ces 12 mois d’alliance (janvier – décembre 2027) pour l’acquisition de la terre de l’église.</p>
+      </label>
+    </div>
+    <p class="date" id="date"></p>
+
+    <button type="submit" class="go" id="envoyer">Confirmer mon alliance</button>
+    <p class="erreur" id="erreur" role="alert"></p>
+  </form>
+
+  <section class="merci" id="merci" tabindex="-1">
+    <h3>Merci, ton alliance est enregistrée.</h3>
+    <p>Le Bureau pastoral te contactera sur WhatsApp avec la fiche pratique de ta formule. Que le Seigneur se souvienne de ta fidélité.</p>
+    <button type="button" class="go" id="fermer2" style="margin-top:18px">Retour à la lettre d’alliance</button>
+  </section>
+  </div>
+</div>
 
 <script>
 var SCRIPT_URL = "";
 var WHATSAPP = "243813711154";
+
+var ov = document.getElementById("ov");
+function ouvrir(){
+  ov.classList.add("on");
+  document.body.style.overflow = "hidden";
+  ov.scrollTop = 0;
+}
+function fermer(){
+  ov.classList.remove("on");
+  document.body.style.overflow = "";
+  if (location.hash === "#formulaire") {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+}
+var liens = document.querySelectorAll("a.ouvrir");
+for (var i = 0; i < liens.length; i++) {
+  liens[i].addEventListener("click", function(e){ e.preventDefault(); ouvrir(); });
+}
+document.getElementById("fermer1").addEventListener("click", fermer);
+document.getElementById("fermer2").addEventListener("click", fermer);
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") fermer(); });
+if (location.hash === "#formulaire") ouvrir();
 
 var f = document.getElementById("f"), erreur = document.getElementById("erreur");
 var total = document.getElementById("total"), libre = document.getElementById("libre");
@@ -206,7 +385,7 @@ f.addEventListener("submit", function(e){
   function fini(){
     f.style.display = "none";
     var m = document.getElementById("merci");
-    m.style.display = "block"; m.focus(); window.scrollTo(0,0);
+    m.style.display = "block"; ov.scrollTop = 0; m.focus();
   }
 
   if (SCRIPT_URL) {
@@ -230,5 +409,6 @@ f.addEventListener("submit", function(e){
   }
 });
 </script>
+
 </body>
 </html>

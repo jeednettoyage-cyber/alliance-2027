@@ -214,7 +214,7 @@ footer.f p{margin:0 0 .4em}
 
 </div>
 
-<!-- ===== FICHE D'ENGAGEMENT ===== -->
+<!-- ===== FICHE D'ENGAGEMENT (aucun champ obligatoire, envoi vers le Gmail de l'église) ===== -->
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Confirmation d’alliance">
   <div class="ov-top">
     <button type="button" class="x" id="fermer1">Fermer ✕</button>
@@ -235,11 +235,11 @@ footer.f p{margin:0 0 .4em}
       <label class="champ">Pays / Ville de résidence
         <input type="text" name="residence" autocomplete="address-level2">
       </label>
-      <label class="champ">Téléphone (WhatsApp) <small>(ou e-mail ci-dessous)</small>
+      <label class="champ">Téléphone (WhatsApp)
         <input type="tel" name="telephone" autocomplete="tel" inputmode="tel">
       </label>
       <label class="champ">Adresse e-mail <small>(facultatif)</small>
-        <input type="email" name="email" autocomplete="email">
+        <input type="text" name="email" autocomplete="email" inputmode="email">
       </label>
     </fieldset>
 
@@ -313,14 +313,14 @@ footer.f p{margin:0 0 .4em}
 
   <section class="merci" id="merci" tabindex="-1">
     <h3>Merci, ton alliance est enregistrée.</h3>
-    <p>Le Bureau pastoral a bien reçu ton engagement par e-mail et te recontactera avec la fiche pratique de ta formule. Que le Seigneur se souvienne de ta fidélité.</p>
+    <p>Le Bureau pastoral a bien reçu ton engagement par e-mail et te recontactera pour la suite. Que le Seigneur se souvienne de ta fidélité.</p>
     <button type="button" class="go" id="fermer2" style="margin-top:18px">Retour à la lettre d’alliance</button>
   </section>
   </div>
 </div>
 
 <script>
-// Adresse e-mail officielle de réception des engagements (pas le WhatsApp d'information)
+// Remplace TON_EMAIL@EXEMPLE.COM par le Gmail officiel de l'église
 var EMAIL_DESTINATION = "TON_EMAIL@EXEMPLE.COM";
 var MAIL_ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL_DESTINATION);
 
@@ -361,26 +361,19 @@ f.addEventListener("submit", function(e){
   erreur.textContent = "";
   if (f.site_web.value) return;
 
+  if (!EMAIL_DESTINATION || EMAIL_DESTINATION.indexOf("TON_EMAIL@EXEMPLE.COM") !== -1) {
+    erreur.textContent = "Configure d’abord EMAIL_DESTINATION dans le code pour recevoir les engagements sur le Gmail de l’église.";
+    return;
+  }
+
   var nomVal = f.nom.value.trim();
   var telVal = f.telephone.value.trim();
   var emailVal = f.email.value.trim();
-
-  // Règle souple : au moins téléphone (WhatsApp) OU e-mail pour pouvoir recontacter
-  if (!telVal && !emailVal) {
-    erreur.textContent = "Indique au moins un numéro WhatsApp ou une adresse e-mail pour qu’on puisse te recontacter.";
-    f.telephone.focus();
-    return;
-  }
-
-  if (!EMAIL_DESTINATION || EMAIL_DESTINATION.indexOf("TON_EMAIL@EXEMPLE.COM") !== -1) {
-    erreur.textContent = "Configure d’abord EMAIL_DESTINATION dans le code pour recevoir les engagements par e-mail.";
-    return;
-  }
-
   var formuleEl = f.querySelector('input[name="formule"]:checked');
   var transfertEl = f.querySelector('input[name="transfert"]:checked');
   var engageEl = document.getElementById("engage");
 
+  // Aucune rubrique bloquante : tout ce qui est vide est simplement indiqué "—"
   var payload = {
     _subject: "Confirmation d’alliance 2027 — " + (nomVal || "Partenaire"),
     _template: "table",
@@ -396,7 +389,7 @@ f.addEventListener("submit", function(e){
     jour_souhaite: f.jour_souhaite.value.trim() || "—",
     transfert: transfertEl ? transfertEl.value : "—",
     priere: f.priere.value.trim() || "—",
-    engagement: engageEl.checked ? "Oui" : "Non précisé"
+    engagement: engageEl.checked ? "Oui" : "Non coché"
   };
 
   var btn = document.getElementById("envoyer");
@@ -418,7 +411,7 @@ f.addEventListener("submit", function(e){
   })
   .catch(function(){
     btn.disabled = false; btn.textContent = "Confirmer mon alliance";
-    erreur.textContent = "L’envoi par e-mail a échoué. Vérifie l’adresse e-mail configurée ou réessaie.";
+    erreur.textContent = "L’envoi a échoué. Vérifie ta connexion et réessaie.";
   });
 });
 </script>

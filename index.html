@@ -320,8 +320,7 @@ footer.f p{margin:0 0 .4em}
 </div>
 
 <script>
-// Remplace TON_EMAIL@EXEMPLE.COM par le Gmail officiel de l'église
-var EMAIL_DESTINATION = "TON_EMAIL@EXEMPLE.COM";
+var EMAIL_DESTINATION = "palaisdureveilecr@gmail.com";
 var MAIL_ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL_DESTINATION);
 
 var ov = document.getElementById("ov");
@@ -360,11 +359,6 @@ f.addEventListener("submit", function(e){
   e.preventDefault();
   erreur.textContent = "";
   if (f.site_web.value) return;
-
-  if (!EMAIL_DESTINATION || EMAIL_DESTINATION.indexOf("TON_EMAIL@EXEMPLE.COM") !== -1) {
-    erreur.textContent = "Configure d’abord EMAIL_DESTINATION dans le code pour recevoir les engagements sur le Gmail de l’église.";
-    return;
-  }
 
   var nomVal = f.nom.value.trim();
   var telVal = f.telephone.value.trim();

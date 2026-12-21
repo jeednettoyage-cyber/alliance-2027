@@ -235,7 +235,7 @@ footer.f p{margin:0 0 .4em}
       <label class="champ">Pays / Ville de résidence
         <input type="text" name="residence" autocomplete="address-level2">
       </label>
-      <label class="champ">Téléphone (WhatsApp)
+      <label class="champ">Téléphone (WhatsApp) <small>(ou e-mail ci-dessous)</small>
         <input type="tel" name="telephone" autocomplete="tel" inputmode="tel">
       </label>
       <label class="champ">Adresse e-mail <small>(facultatif)</small>
@@ -320,6 +320,7 @@ footer.f p{margin:0 0 .4em}
 </div>
 
 <script>
+// Adresse e-mail officielle de réception des engagements (pas le WhatsApp d'information)
 var EMAIL_DESTINATION = "TON_EMAIL@EXEMPLE.COM";
 var MAIL_ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL_DESTINATION);
 
@@ -360,6 +361,17 @@ f.addEventListener("submit", function(e){
   erreur.textContent = "";
   if (f.site_web.value) return;
 
+  var nomVal = f.nom.value.trim();
+  var telVal = f.telephone.value.trim();
+  var emailVal = f.email.value.trim();
+
+  // Règle souple : au moins téléphone (WhatsApp) OU e-mail pour pouvoir recontacter
+  if (!telVal && !emailVal) {
+    erreur.textContent = "Indique au moins un numéro WhatsApp ou une adresse e-mail pour qu’on puisse te recontacter.";
+    f.telephone.focus();
+    return;
+  }
+
   if (!EMAIL_DESTINATION || EMAIL_DESTINATION.indexOf("TON_EMAIL@EXEMPLE.COM") !== -1) {
     erreur.textContent = "Configure d’abord EMAIL_DESTINATION dans le code pour recevoir les engagements par e-mail.";
     return;
@@ -370,13 +382,13 @@ f.addEventListener("submit", function(e){
   var engageEl = document.getElementById("engage");
 
   var payload = {
-    _subject: "Confirmation d’alliance 2027 — " + (f.nom.value.trim() || "Partenaire"),
+    _subject: "Confirmation d’alliance 2027 — " + (nomVal || "Partenaire"),
     _template: "table",
     date: aujourdhui,
-    nom: f.nom.value.trim() || "—",
+    nom: nomVal || "—",
     residence: f.residence.value.trim() || "—",
-    telephone: f.telephone.value.trim() || "—",
-    email: f.email.value.trim() || "—",
+    telephone: telVal || "—",
+    email: emailVal || "—",
     formule: formuleEl ? formuleEl.value : "—",
     montant_versement: f.montant_versement.value ? f.montant_versement.value + " $" : "—",
     montant_total: libre.checked ? "Libre" : (f.montant_total.value ? f.montant_total.value + " $" : "—"),

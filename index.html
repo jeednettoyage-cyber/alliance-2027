@@ -214,7 +214,7 @@ footer.f p{margin:0 0 .4em}
 
 </div>
 
-<!-- ===== FICHE D'ENGAGEMENT (envoi HTML direct vers Gmail) ===== -->
+<!-- ===== FICHE D'ENGAGEMENT (aucun champ obligatoire, envoi vers le Gmail de l'église) ===== -->
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Confirmation d’alliance">
   <div class="ov-top">
     <button type="button" class="x" id="fermer1">Fermer ✕</button>
@@ -224,13 +224,8 @@ footer.f p{margin:0 0 .4em}
   </div>
 
   <div class="ov-main">
-  <form id="f" method="POST" action="https://formsubmit.co/palaisdureveilecr@gmail.com" novalidate>
-    <input class="piege" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <input type="hidden" name="_subject" id="sujet_mail" value="Confirmation d’alliance 2027">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" id="next_url" value="">
-    <input type="hidden" name="date_envoi" id="date_envoi" value="">
+  <form id="f" novalidate>
+    <input class="piege" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
 
     <fieldset>
       <legend>Tes coordonnées</legend>
@@ -270,7 +265,7 @@ footer.f p{margin:0 0 .4em}
           <input type="number" name="montant_total" id="total" inputmode="decimal" min="0" step="any">
         </label>
       </div>
-      <label class="option" style="margin-top:-4px"><input type="checkbox" id="libre" name="total_libre" value="Oui">
+      <label class="option" style="margin-top:-4px"><input type="checkbox" id="libre">
         <div><b>Total libre</b><span>Je n’indique pas de total précis</span></div></label>
     </fieldset>
 
@@ -325,6 +320,9 @@ footer.f p{margin:0 0 .4em}
 </div>
 
 <script>
+var EMAIL_DESTINATION = "palaisdureveilecr@gmail.com";
+var MAIL_ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL_DESTINATION);
+
 var ov = document.getElementById("ov");
 function ouvrir(){
   ov.classList.add("on");
@@ -347,30 +345,68 @@ document.getElementById("fermer2").addEventListener("click", fermer);
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") fermer(); });
 if (location.hash === "#formulaire") ouvrir();
 
-var f = document.getElementById("f");
+var f = document.getElementById("f"), erreur = document.getElementById("erreur");
 var total = document.getElementById("total"), libre = document.getElementById("libre");
 var aujourdhui = new Date().toLocaleDateString("fr-FR");
 document.getElementById("date").textContent = "Date : " + aujourdhui;
-document.getElementById("date_envoi").value = aujourdhui;
-document.getElementById("next_url").value = location.origin + location.pathname + "?merci=1#formulaire";
-
-if (location.search.indexOf("merci=1") !== -1) {
-  ouvrir();
-  f.style.display = "none";
-  document.getElementById("merci").style.display = "block";
-}
 
 libre.addEventListener("change", function(){
   total.disabled = libre.checked;
   if (libre.checked) total.value = "";
 });
 
-f.addEventListener("submit", function(){
+f.addEventListener("submit", function(e){
+  e.preventDefault();
+  erreur.textContent = "";
+  if (f.site_web.value) return;
+
   var nomVal = f.nom.value.trim();
-  document.getElementById("sujet_mail").value = "Confirmation d’alliance 2027 — " + (nomVal || "Partenaire");
+  var telVal = f.telephone.value.trim();
+  var emailVal = f.email.value.trim();
+  var formuleEl = f.querySelector('input[name="formule"]:checked');
+  var transfertEl = f.querySelector('input[name="transfert"]:checked');
+  var engageEl = document.getElementById("engage");
+
+  // Aucune rubrique bloquante : tout ce qui est vide est simplement indiqué "—"
+  var payload = {
+    _subject: "Confirmation d’alliance 2027 — " + (nomVal || "Partenaire"),
+    _template: "table",
+    date: aujourdhui,
+    nom: nomVal || "—",
+    residence: f.residence.value.trim() || "—",
+    telephone: telVal || "—",
+    email: emailVal || "—",
+    formule: formuleEl ? formuleEl.value : "—",
+    montant_versement: f.montant_versement.value ? f.montant_versement.value + " $" : "—",
+    montant_total: libre.checked ? "Libre" : (f.montant_total.value ? f.montant_total.value + " $" : "—"),
+    mois_debut: f.mois_debut.value || "—",
+    jour_souhaite: f.jour_souhaite.value.trim() || "—",
+    transfert: transfertEl ? transfertEl.value : "—",
+    priere: f.priere.value.trim() || "—",
+    engagement: engageEl.checked ? "Oui" : "Non coché"
+  };
+
   var btn = document.getElementById("envoyer");
-  btn.disabled = true;
-  btn.textContent = "Envoi en cours…";
+  btn.disabled = true; btn.textContent = "Envoi en cours…";
+
+  fetch(MAIL_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(payload)
+  })
+  .then(function(res){
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  })
+  .then(function(){
+    f.style.display = "none";
+    var m = document.getElementById("merci");
+    m.style.display = "block"; ov.scrollTop = 0; m.focus();
+  })
+  .catch(function(){
+    btn.disabled = false; btn.textContent = "Confirmer mon alliance";
+    erreur.textContent = "L’envoi a échoué. Vérifie ta connexion et réessaie.";
+  });
 });
 </script>
 

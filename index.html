@@ -37,6 +37,7 @@ body{margin:0}
 .card svg{width:40px;height:40px;stroke:#14213d;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
 .card h3{font-size:1.2rem}
 .card p{margin:0;color:#3d4457}
+.slot{width:100%;aspect-ratio:16 / 8;background:#e4e8f1;color:#3d4457;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:.95rem}
 .items{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 36px;margin-top:30px}
 .it{display:grid;grid-template-columns:48px 1fr;gap:6px 14px}
 .it i{font-style:normal;font-family:Spectral,serif;font-weight:700;font-size:1.6rem;color:#7a5e0a;grid-row:span 2}
@@ -61,44 +62,8 @@ footer.f p{margin:0 0 .4em}
  .stats{grid-template-columns:repeat(2,1fr)}
  .btn{width:100%;justify-content:center}
 }
-
-/* ===== FICHE D'ENGAGEMENT (design harmonisé) ===== */
-.ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000;background:#f5f6f9;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.65;color:#1b1e27}
-.ov.on{display:block}
-.ov *{box-sizing:border-box}
-.ov-top{background:#14213d;color:#fff;text-align:center;padding:64px 22px 38px;position:relative}
-.ov-top .eg{font:600 17px/1.2 Spectral,Georgia,serif;color:#fff;margin:0 0 18px;display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
-.ov-top h2{font:700 clamp(32px,8vw,46px)/1.1 Spectral,Georgia,serif;margin:0 0 12px;color:#fff}
-.ov-top p{margin:0 auto;max-width:34ch;color:#d9deeb}
-.ov button.x{position:absolute;top:14px;right:14px;width:auto;padding:9px 16px;background:transparent;border:1px solid #c9a227;color:#fff;border-radius:6px;font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
-.ov-main{max-width:640px;margin:0 auto;padding:28px 18px 60px}
-.ov fieldset{border:0;padding:0;margin:0 0 30px;min-width:0}
-.ov legend{font:700 24px/1.2 Spectral,Georgia,serif;color:#14213d;padding:0 0 6px;margin-bottom:14px;border-bottom:2px solid #c9a227;display:block;width:100%}
-.ov label.champ{display:block;margin-bottom:16px;font-weight:600}
-.ov label.champ small{font-weight:400;color:#6b7080}
-.ov input[type=text],.ov input[type=tel],.ov input[type=email],.ov input[type=number],.ov select,.ov textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;font:inherit;font-weight:400;color:#1b1e27;background:#fff;border:1px solid #dfe2ea;border-radius:6px}
-.ov textarea{min-height:110px;resize:vertical}
-.ov input:focus,.ov select:focus,.ov textarea:focus,.ov button:focus-visible,.ov .option:focus-within{outline:3px solid rgba(201,162,39,.55);outline-offset:1px;border-color:#c9a227}
-.ov .option{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #dfe2ea;border-radius:6px;padding:13px 14px;margin-bottom:10px;cursor:pointer}
-.ov .option input{margin-top:5px;accent-color:#7a5e0a;width:18px;height:18px;flex:none}
-.ov .option b{display:block;font-weight:600}
-.ov .option span{color:#6b7080;font-size:15px}
-.ov .option:has(input:checked){border-color:#c9a227;background:#fbf5dc}
-.ov .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:480px){.ov .duo{grid-template-columns:1fr}}
-.ov .engagement{background:#14213d;color:#fff;border-radius:8px;padding:20px;margin-bottom:22px}
-.ov .engagement label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
-.ov .engagement input{margin-top:6px;width:20px;height:20px;accent-color:#c9a227;flex:none}
-.ov .engagement p{margin:0;font:600 19px/1.4 Spectral,Georgia,serif}
-.ov .date{color:#6b7080;font-size:15px;margin:0 0 20px}
-.ov button.go{width:100%;padding:16px;border:0;border-radius:6px;background:#c9a227;color:#14213d;font:600 18px "Source Sans 3",sans-serif;cursor:pointer}
-.ov button.go:hover{background:#b8921f}
-.ov button.go:disabled{opacity:.6;cursor:wait}
-.ov .erreur{color:#a63a2b;font-weight:600;margin:12px 0 0;min-height:1.2em}
-.ov .merci{display:none;text-align:center;padding:40px 10px}
-.ov .merci h3{font:700 34px/1.15 Spectral,Georgia,serif;color:#14213d;margin:0 0 12px}
-.ov .piege{position:absolute;left:-9999px}
 </style>
+
 </head>
 <body>
 
@@ -113,7 +78,7 @@ footer.f p{margin:0 0 .4em}
 <h1>12 mois d’alliance</h1>
 <p>2027 : l’année où nous posons la première pierre de notre propre terre, ensemble, avec foi.</p>
 <div class="btns">
-<a class="btn ouvrir" href="#formulaire">Je réponds à l’appel</a>
+<a class="btn" href="https://forms.gle/YU85WRfiAXVxhdYR6">Je réponds à l’appel</a>
 <a class="btn o" href="#vision">Lire la vision</a>
 </div>
 <div class="stats">
@@ -197,7 +162,7 @@ footer.f p{margin:0 0 .4em}
 <h2>Réponse souhaitée avant le 31 janvier 2027</h2>
 <p>Dis-nous simplement si ton cœur est disposé à marcher avec nous parmi les 100 partenaires d’alliance, en remplissant ce court formulaire. Dès ton accord, nous te transmettrons la fiche pratique détaillée des formules d’engagement.</p>
 <div class="btns" style="justify-content:center">
-<a class="btn ouvrir" href="#formulaire">Je réponds à l’appel</a>
+<a class="btn" href="https://forms.gle/YU85WRfiAXVxhdYR6">Je réponds à l’appel</a>
 </div>
 <p style="margin-top:34px">Nous prions que le Seigneur se souvienne de ta fidélité, qu’Il bénisse tes mains, qu’Il multiplie tes ressources, qu’Il établisse tes projets, et que ces 12 mois d’alliance soient marqués par des témoignages éclatants de sa faveur.</p>
 <p class="sig"><b>Bureau pastoral</b><br>Patrick MBUYI LAMBERT</p>
@@ -213,202 +178,6 @@ footer.f p{margin:0 0 .4em}
 </footer>
 
 </div>
-
-<!-- ===== FICHE D'ENGAGEMENT (aucun champ obligatoire, envoi vers le Gmail de l'église) ===== -->
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Confirmation d’alliance">
-  <div class="ov-top">
-    <button type="button" class="x" id="fermer1">Fermer ✕</button>
-    <p class="eg"><svg width="48" height="48" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#c9a227" stroke-width="2"/><path d="M26 11v30M17 20h18" stroke="#c9a227" stroke-width="2.4" stroke-linecap="round"/></svg><span>Élus en Chemin<br>pour le Réveil</span></p>
-    <h2>Confirmation d’alliance</h2>
-    <p>12 mois d’alliance, de janvier à décembre 2027, pour l’acquisition de la terre de l’église.</p>
-  </div>
-
-  <div class="ov-main">
-  <form id="f" novalidate>
-    <input class="piege" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-    <fieldset>
-      <legend>Tes coordonnées</legend>
-      <label class="champ">Nom complet
-        <input type="text" name="nom" autocomplete="name">
-      </label>
-      <label class="champ">Pays / Ville de résidence
-        <input type="text" name="residence" autocomplete="address-level2">
-      </label>
-      <label class="champ">Téléphone (WhatsApp)
-        <input type="tel" name="telephone" autocomplete="tel" inputmode="tel">
-      </label>
-      <label class="champ">Adresse e-mail <small>(facultatif)</small>
-        <input type="text" name="email" autocomplete="email" inputmode="email">
-      </label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Formule choisie pour 2027</legend>
-      <label class="option"><input type="radio" name="formule" value="Don d’Impulsion">
-        <div><b>Don d’Impulsion</b><span>En 1 fois, ou en 2 à 3 fois</span></div></label>
-      <label class="option"><input type="radio" name="formule" value="Soutien Mensuel">
-        <div><b>Soutien Mensuel</b><span>12 mois</span></div></label>
-      <label class="option"><input type="radio" name="formule" value="Soutien Trimestriel">
-        <div><b>Soutien Trimestriel</b><span>4 fois</span></div></label>
-      <label class="option"><input type="radio" name="formule" value="Alliance Libre">
-        <div><b>Alliance Libre</b><span>Rythme et montant libres</span></div></label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Montant engagé</legend>
-      <div class="duo">
-        <label class="champ">Par versement (en $)
-          <input type="number" name="montant_versement" inputmode="decimal" min="0" step="any">
-        </label>
-        <label class="champ">Total sur les 12 mois (en $)
-          <input type="number" name="montant_total" id="total" inputmode="decimal" min="0" step="any">
-        </label>
-      </div>
-      <label class="option" style="margin-top:-4px"><input type="checkbox" id="libre">
-        <div><b>Total libre</b><span>Je n’indique pas de total précis</span></div></label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Début et transfert</legend>
-      <div class="duo">
-        <label class="champ">Mois de début
-          <select name="mois_debut">
-            <option value="">Choisir</option>
-            <option>Janvier 2027</option><option>Février 2027</option><option>Mars 2027</option>
-            <option>Avril 2027</option><option>Mai 2027</option><option>Juin 2027</option>
-            <option>Juillet 2027</option><option>Août 2027</option><option>Septembre 2027</option>
-            <option>Octobre 2027</option><option>Novembre 2027</option><option>Décembre 2027</option>
-          </select>
-        </label>
-        <label class="champ">Jour souhaité <small>(ex. vers le 5)</small>
-          <input type="text" name="jour_souhaite" inputmode="numeric">
-        </label>
-      </div>
-      <p style="margin:6px 0 10px;font-weight:600">Moyen de transfert préféré</p>
-      <label class="option"><input type="radio" name="transfert" value="Mobile Money"><div><b>Mobile Money</b></div></label>
-      <label class="option"><input type="radio" name="transfert" value="Dépôt ou virement Equity BCDC"><div><b>Dépôt ou virement Equity BCDC</b></div></label>
-      <label class="option"><input type="radio" name="transfert" value="Western Union / Ria / WorldRemit"><div><b>Western Union, Ria ou WorldRemit</b></div></label>
-      <label class="option"><input type="radio" name="transfert" value="Espèces"><div><b>Espèces</b></div></label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Sujet de prière pour 2027</legend>
-      <label class="champ"><small>Un projet, une entreprise, une signature, la famille… Le Bureau pastoral priera pour toi.</small>
-        <textarea name="priere"></textarea>
-      </label>
-    </fieldset>
-
-    <div class="engagement">
-      <label>
-        <input type="checkbox" id="engage" name="engagement" value="Oui">
-        <p>Je m’engage librement dans ces 12 mois d’alliance (janvier – décembre 2027) pour l’acquisition de la terre de l’église.</p>
-      </label>
-    </div>
-    <p class="date" id="date"></p>
-
-    <button type="submit" class="go" id="envoyer">Confirmer mon alliance</button>
-    <p class="erreur" id="erreur" role="alert"></p>
-  </form>
-
-  <section class="merci" id="merci" tabindex="-1">
-    <h3>Merci, ton alliance est enregistrée.</h3>
-    <p>Le Bureau pastoral a bien reçu ton engagement par e-mail et te recontactera pour la suite. Que le Seigneur se souvienne de ta fidélité.</p>
-    <button type="button" class="go" id="fermer2" style="margin-top:18px">Retour à la lettre d’alliance</button>
-  </section>
-  </div>
-</div>
-
-<script>
-var EMAIL_DESTINATION = "palaisdureveilecr@gmail.com";
-var MAIL_ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL_DESTINATION);
-
-var ov = document.getElementById("ov");
-function ouvrir(){
-  ov.classList.add("on");
-  document.body.style.overflow = "hidden";
-  ov.scrollTop = 0;
-}
-function fermer(){
-  ov.classList.remove("on");
-  document.body.style.overflow = "";
-  if (location.hash === "#formulaire") {
-    history.replaceState(null, "", location.pathname + location.search);
-  }
-}
-var liens = document.querySelectorAll("a.ouvrir");
-for (var i = 0; i < liens.length; i++) {
-  liens[i].addEventListener("click", function(e){ e.preventDefault(); ouvrir(); });
-}
-document.getElementById("fermer1").addEventListener("click", fermer);
-document.getElementById("fermer2").addEventListener("click", fermer);
-document.addEventListener("keydown", function(e){ if (e.key === "Escape") fermer(); });
-if (location.hash === "#formulaire") ouvrir();
-
-var f = document.getElementById("f"), erreur = document.getElementById("erreur");
-var total = document.getElementById("total"), libre = document.getElementById("libre");
-var aujourdhui = new Date().toLocaleDateString("fr-FR");
-document.getElementById("date").textContent = "Date : " + aujourdhui;
-
-libre.addEventListener("change", function(){
-  total.disabled = libre.checked;
-  if (libre.checked) total.value = "";
-});
-
-f.addEventListener("submit", function(e){
-  e.preventDefault();
-  erreur.textContent = "";
-  if (f.site_web.value) return;
-
-  var nomVal = f.nom.value.trim();
-  var telVal = f.telephone.value.trim();
-  var emailVal = f.email.value.trim();
-  var formuleEl = f.querySelector('input[name="formule"]:checked');
-  var transfertEl = f.querySelector('input[name="transfert"]:checked');
-  var engageEl = document.getElementById("engage");
-
-  // Aucune rubrique bloquante : tout ce qui est vide est simplement indiqué "—"
-  var payload = {
-    _subject: "Confirmation d’alliance 2027 — " + (nomVal || "Partenaire"),
-    _template: "table",
-    date: aujourdhui,
-    nom: nomVal || "—",
-    residence: f.residence.value.trim() || "—",
-    telephone: telVal || "—",
-    email: emailVal || "—",
-    formule: formuleEl ? formuleEl.value : "—",
-    montant_versement: f.montant_versement.value ? f.montant_versement.value + " $" : "—",
-    montant_total: libre.checked ? "Libre" : (f.montant_total.value ? f.montant_total.value + " $" : "—"),
-    mois_debut: f.mois_debut.value || "—",
-    jour_souhaite: f.jour_souhaite.value.trim() || "—",
-    transfert: transfertEl ? transfertEl.value : "—",
-    priere: f.priere.value.trim() || "—",
-    engagement: engageEl.checked ? "Oui" : "Non coché"
-  };
-
-  var btn = document.getElementById("envoyer");
-  btn.disabled = true; btn.textContent = "Envoi en cours…";
-
-  fetch(MAIL_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify(payload)
-  })
-  .then(function(res){
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    return res.json();
-  })
-  .then(function(){
-    f.style.display = "none";
-    var m = document.getElementById("merci");
-    m.style.display = "block"; ov.scrollTop = 0; m.focus();
-  })
-  .catch(function(){
-    btn.disabled = false; btn.textContent = "Confirmer mon alliance";
-    erreur.textContent = "L’envoi a échoué. Vérifie ta connexion et réessaie.";
-  });
-});
-</script>
 
 </body>
 </html>

@@ -62,7 +62,7 @@ footer.f p{margin:0 0 .4em}
  .btn{width:100%;justify-content:center}
 }
 
-/* ===== FORMULAIRE (s'ouvre par-dessus la page) ===== */
+/* ===== FICHE D'ENGAGEMENT (design harmonisé) ===== */
 .ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000;background:#f5f6f9;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.65;color:#1b1e27}
 .ov.on{display:block}
 .ov *{box-sizing:border-box}
@@ -176,3 +176,240 @@ footer.f p{margin:0 0 .4em}
 <p>Au-delà de ta contribution financière, ce réveil demande des fils et des filles spirituels engagés dans la prière, attachés à la Parole et fidèles au programme de Dieu pour notre génération.</p>
 <p style="margin:0">Nous avons besoin de personnes qui croient à cette mission et la soutiennent de tout leur cœur durant ces 12 mois d’alliance.</p>
 </div>
+</section>
+
+<section class="sec goal">
+<div class="w">
+<p class="kick">Un objectif clair, franchi étape par étape</p>
+<div class="big">300 000 $</div>
+<p style="margin-top:14px">pour l’acquisition de notre terre. 2027 est l’année de lancement, de janvier à décembre, librement renouvelable si l’objectif se poursuit.</p>
+<p>Nous souhaitons que tu sois l’un des <b>100 partenaires d’alliance</b>. Chaque geste compte, chaque pierre a sa place. Cette alliance frappe à ta porte, non pas comme un fardeau, mais comme un rendez-vous divin.</p>
+<div class="two">
+<div class="card"><h3>Liberté totale de formule</h3><p>Don unique, versement par mois ou par trimestre, ou montant entièrement libre : tu décides de ce qui te met en paix et correspond à tes possibilités.</p></div>
+<div class="card"><h3>Transparence garantie</h3><p>Compte strictement dédié à l’achat de la parcelle, reçu clair à chaque versement et comptes rendus réguliers sur l’avancement.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec final" id="reponse">
+<div class="w">
+<p class="kick" style="color:#c9a227">Prochaine étape</p>
+<h2>Réponse souhaitée avant le 31 janvier 2027</h2>
+<p>Dis-nous simplement si ton cœur est disposé à marcher avec nous parmi les 100 partenaires d’alliance, en remplissant ce court formulaire. Dès ton accord, nous te transmettrons la fiche pratique détaillée des formules d’engagement.</p>
+<div class="btns" style="justify-content:center">
+<a class="btn ouvrir" href="#formulaire">Je réponds à l’appel</a>
+</div>
+<p style="margin-top:34px">Nous prions que le Seigneur se souvienne de ta fidélité, qu’Il bénisse tes mains, qu’Il multiplie tes ressources, qu’Il établisse tes projets, et que ces 12 mois d’alliance soient marqués par des témoignages éclatants de sa faveur.</p>
+<p class="sig"><b>Bureau pastoral</b><br>Patrick MBUYI LAMBERT</p>
+</div>
+</section>
+
+<footer class="f">
+<div class="w">
+<p><b style="color:#fff">Élus en Chemin pour le Réveil (ECR)</b></p>
+<p>16, Av. Yangambi, C/ Ngiri-Ngiri, entre les directions Karthoum et Elengesa, Kinshasa</p>
+<p>Contact : +243 813 711 154</p>
+</div>
+</footer>
+
+</div>
+
+<!-- ===== FICHE D'ENGAGEMENT ===== -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Confirmation d’alliance">
+  <div class="ov-top">
+    <button type="button" class="x" id="fermer1">Fermer ✕</button>
+    <p class="eg"><svg width="48" height="48" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#c9a227" stroke-width="2"/><path d="M26 11v30M17 20h18" stroke="#c9a227" stroke-width="2.4" stroke-linecap="round"/></svg><span>Élus en Chemin<br>pour le Réveil</span></p>
+    <h2>Confirmation d’alliance</h2>
+    <p>12 mois d’alliance, de janvier à décembre 2027, pour l’acquisition de la terre de l’église.</p>
+  </div>
+
+  <div class="ov-main">
+  <form id="f" novalidate>
+    <input class="piege" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <fieldset>
+      <legend>Tes coordonnées</legend>
+      <label class="champ">Nom complet
+        <input type="text" name="nom" autocomplete="name">
+      </label>
+      <label class="champ">Pays / Ville de résidence
+        <input type="text" name="residence" autocomplete="address-level2">
+      </label>
+      <label class="champ">Téléphone (WhatsApp)
+        <input type="tel" name="telephone" autocomplete="tel" inputmode="tel">
+      </label>
+      <label class="champ">Adresse e-mail <small>(facultatif)</small>
+        <input type="email" name="email" autocomplete="email">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Formule choisie pour 2027</legend>
+      <label class="option"><input type="radio" name="formule" value="Don d’Impulsion">
+        <div><b>Don d’Impulsion</b><span>En 1 fois, ou en 2 à 3 fois</span></div></label>
+      <label class="option"><input type="radio" name="formule" value="Soutien Mensuel">
+        <div><b>Soutien Mensuel</b><span>12 mois</span></div></label>
+      <label class="option"><input type="radio" name="formule" value="Soutien Trimestriel">
+        <div><b>Soutien Trimestriel</b><span>4 fois</span></div></label>
+      <label class="option"><input type="radio" name="formule" value="Alliance Libre">
+        <div><b>Alliance Libre</b><span>Rythme et montant libres</span></div></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Montant engagé</legend>
+      <div class="duo">
+        <label class="champ">Par versement (en $)
+          <input type="number" name="montant_versement" inputmode="decimal" min="0" step="any">
+        </label>
+        <label class="champ">Total sur les 12 mois (en $)
+          <input type="number" name="montant_total" id="total" inputmode="decimal" min="0" step="any">
+        </label>
+      </div>
+      <label class="option" style="margin-top:-4px"><input type="checkbox" id="libre">
+        <div><b>Total libre</b><span>Je n’indique pas de total précis</span></div></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Début et transfert</legend>
+      <div class="duo">
+        <label class="champ">Mois de début
+          <select name="mois_debut">
+            <option value="">Choisir</option>
+            <option>Janvier 2027</option><option>Février 2027</option><option>Mars 2027</option>
+            <option>Avril 2027</option><option>Mai 2027</option><option>Juin 2027</option>
+            <option>Juillet 2027</option><option>Août 2027</option><option>Septembre 2027</option>
+            <option>Octobre 2027</option><option>Novembre 2027</option><option>Décembre 2027</option>
+          </select>
+        </label>
+        <label class="champ">Jour souhaité <small>(ex. vers le 5)</small>
+          <input type="text" name="jour_souhaite" inputmode="numeric">
+        </label>
+      </div>
+      <p style="margin:6px 0 10px;font-weight:600">Moyen de transfert préféré</p>
+      <label class="option"><input type="radio" name="transfert" value="Mobile Money"><div><b>Mobile Money</b></div></label>
+      <label class="option"><input type="radio" name="transfert" value="Dépôt ou virement Equity BCDC"><div><b>Dépôt ou virement Equity BCDC</b></div></label>
+      <label class="option"><input type="radio" name="transfert" value="Western Union / Ria / WorldRemit"><div><b>Western Union, Ria ou WorldRemit</b></div></label>
+      <label class="option"><input type="radio" name="transfert" value="Espèces"><div><b>Espèces</b></div></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Sujet de prière pour 2027</legend>
+      <label class="champ"><small>Un projet, une entreprise, une signature, la famille… Le Bureau pastoral priera pour toi.</small>
+        <textarea name="priere"></textarea>
+      </label>
+    </fieldset>
+
+    <div class="engagement">
+      <label>
+        <input type="checkbox" id="engage" name="engagement" value="Oui">
+        <p>Je m’engage librement dans ces 12 mois d’alliance (janvier – décembre 2027) pour l’acquisition de la terre de l’église.</p>
+      </label>
+    </div>
+    <p class="date" id="date"></p>
+
+    <button type="submit" class="go" id="envoyer">Confirmer mon alliance</button>
+    <p class="erreur" id="erreur" role="alert"></p>
+  </form>
+
+  <section class="merci" id="merci" tabindex="-1">
+    <h3>Merci, ton alliance est enregistrée.</h3>
+    <p>Le Bureau pastoral a bien reçu ton engagement par e-mail et te recontactera avec la fiche pratique de ta formule. Que le Seigneur se souvienne de ta fidélité.</p>
+    <button type="button" class="go" id="fermer2" style="margin-top:18px">Retour à la lettre d’alliance</button>
+  </section>
+  </div>
+</div>
+
+<script>
+var EMAIL_DESTINATION = "TON_EMAIL@EXEMPLE.COM";
+var MAIL_ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL_DESTINATION);
+
+var ov = document.getElementById("ov");
+function ouvrir(){
+  ov.classList.add("on");
+  document.body.style.overflow = "hidden";
+  ov.scrollTop = 0;
+}
+function fermer(){
+  ov.classList.remove("on");
+  document.body.style.overflow = "";
+  if (location.hash === "#formulaire") {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+}
+var liens = document.querySelectorAll("a.ouvrir");
+for (var i = 0; i < liens.length; i++) {
+  liens[i].addEventListener("click", function(e){ e.preventDefault(); ouvrir(); });
+}
+document.getElementById("fermer1").addEventListener("click", fermer);
+document.getElementById("fermer2").addEventListener("click", fermer);
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") fermer(); });
+if (location.hash === "#formulaire") ouvrir();
+
+var f = document.getElementById("f"), erreur = document.getElementById("erreur");
+var total = document.getElementById("total"), libre = document.getElementById("libre");
+var aujourdhui = new Date().toLocaleDateString("fr-FR");
+document.getElementById("date").textContent = "Date : " + aujourdhui;
+
+libre.addEventListener("change", function(){
+  total.disabled = libre.checked;
+  if (libre.checked) total.value = "";
+});
+
+f.addEventListener("submit", function(e){
+  e.preventDefault();
+  erreur.textContent = "";
+  if (f.site_web.value) return;
+
+  if (!EMAIL_DESTINATION || EMAIL_DESTINATION.indexOf("TON_EMAIL@EXEMPLE.COM") !== -1) {
+    erreur.textContent = "Configure d’abord EMAIL_DESTINATION dans le code pour recevoir les engagements par e-mail.";
+    return;
+  }
+
+  var formuleEl = f.querySelector('input[name="formule"]:checked');
+  var transfertEl = f.querySelector('input[name="transfert"]:checked');
+  var engageEl = document.getElementById("engage");
+
+  var payload = {
+    _subject: "Confirmation d’alliance 2027 — " + (f.nom.value.trim() || "Partenaire"),
+    _template: "table",
+    date: aujourdhui,
+    nom: f.nom.value.trim() || "—",
+    residence: f.residence.value.trim() || "—",
+    telephone: f.telephone.value.trim() || "—",
+    email: f.email.value.trim() || "—",
+    formule: formuleEl ? formuleEl.value : "—",
+    montant_versement: f.montant_versement.value ? f.montant_versement.value + " $" : "—",
+    montant_total: libre.checked ? "Libre" : (f.montant_total.value ? f.montant_total.value + " $" : "—"),
+    mois_debut: f.mois_debut.value || "—",
+    jour_souhaite: f.jour_souhaite.value.trim() || "—",
+    transfert: transfertEl ? transfertEl.value : "—",
+    priere: f.priere.value.trim() || "—",
+    engagement: engageEl.checked ? "Oui" : "Non précisé"
+  };
+
+  var btn = document.getElementById("envoyer");
+  btn.disabled = true; btn.textContent = "Envoi en cours…";
+
+  fetch(MAIL_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(payload)
+  })
+  .then(function(res){
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  })
+  .then(function(){
+    f.style.display = "none";
+    var m = document.getElementById("merci");
+    m.style.display = "block"; ov.scrollTop = 0; m.focus();
+  })
+  .catch(function(){
+    btn.disabled = false; btn.textContent = "Confirmer mon alliance";
+    erreur.textContent = "L’envoi par e-mail a échoué. Vérifie l’adresse e-mail configurée ou réessaie.";
+  });
+});
+</script>
+
+</body>
+</html>
